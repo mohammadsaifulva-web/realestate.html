@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>SaifHomes - Real Estate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #1d4ed8;
+    --secondary: #1e40af;
+    --accent: #f59e0b;
+    --green: #10b981;
+    --bg: #f8fafc;
+    --dark: #0f172a;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --muted: #64748b;
+    --text: #1e293b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* NAV */
+nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 0 60px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.logo { font-size: 22px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); }
+.nav-btns { display: flex; gap: 10px; }
+.btn-outline { padding: 9px 20px; background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { padding: 9px 20px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-primary:hover { background: var(--secondary); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+    min-height: 85vh;
+    background: linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)), url('https://picsum.photos/1400/900?random=300');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+    animation: fadeInUp 1s ease;
+}
+.hero-content { max-width: 700px; }
+.hero-badge { display: inline-block; padding: 6px 16px; background: rgba(245,158,11,0.2); border: 1px solid var(--accent); border-radius: 20px; font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 20px; }
+.hero h1 { font-size: 60px; font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 18px; opacity: 0.8; line-height: 1.8; margin-bottom: 40px; max-width: 550px; }
+
+/* SEARCH BOX */
+.search-box {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    max-width: 900px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.search-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.search-field input, .search-field select { width: 100%; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text); outline: none; transition: 0.3s; }
+.search-field input:focus, .search-field select:focus { border-color: var(--primary); }
+.search-btn { padding: 12px 28px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+.search-btn:hover { background: var(--secondary); }
+
+/* STATS */
+.stats { padding: 50px 60px; background: var(--dark); color: white; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto; text-align: center; }
+.stat-item h3 { font-size: 42px; font-weight: 900; letter-spacing: -2px; color: var(--accent); margin-bottom: 8px; }
+.stat-item p { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+/* PROPERTIES */
+.properties { padding: 80px 60px; background: var(--bg); }
+.section-header { text-align: center; margin-bottom: 40px; }
+.section-header h2 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; color: var(--dark); }
+.section-header h2 span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.section-header p { font-size: 16px; color: var(--muted); }
+
+/* FILTER BAR */
+.filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+.filter-btn { padding: 9px 22px; background: white; border: 1px solid var(--border); border-radius: 25px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; color: var(--text); }
+.filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* SORT & COUNT */
+.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+.list-header p { font-size: 15px; color: var(--muted); }
+.sort-select { padding: 8px 16px; background: white; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text); outline: none; cursor: pointer; }
+
+/* PROPERTY GRID */
+.property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto; }
+.property-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); transition: 0.3s; cursor: pointer; }
+.property-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: var(--primary); }
+.property-img { height: 220px; position: relative; overflow: hidden; }
+.property-img-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 70px; transition: 0.3s; }
+.property-card:hover .property-img-bg { transform: scale(1.05); }
+.property-badge { position: absolute; top: 15px; left: 15px; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.property-badge.sale { background: var(--primary); color: white; }
+.property-badge.rent { background: var(--green); color: white; }
+.property-badge.featured { background: var(--accent); color: white; }
+.property-actions { position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; }
+.action-btn { width: 34px; height: 34px; background: white; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.action-btn:hover { background: var(--primary); color: white; }
+.property-info { padding: 20px; }
+.property-type { font-size: 12px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.property-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+.property-location { font-size: 13px; color: var(--muted); margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+.property-features { display: flex; gap: 15px; margin-bottom: 15px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.feature { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.property-footer { display: flex; justify-content: space-between; align-items: center; }
+.property-price { font-size: 22px; font-weight: 900; color: var(--primary); }
+.property-price span { font-size: 13px; color: var(--muted); font-weight: 400; }
+.view-btn { padding: 8px 18px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+.view-btn:hover { background: var(--secondary); }
+
+/* AGENTS */
+.agents { padding: 80px 60px; background: white; text-align: center; }
+.agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 1100px; margin: 50px auto 0; }
+.agent-card { background: var(--bg); padding: 30px 20px; border-radius: 16px; border: 1px solid var(--border); transition: 0.3s; }
+.agent-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(29,78,216,0.1); }
+.agent-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 15px; border: 3px solid white; box-shadow: 0 5px 15px rgba(29,78,216,0.2); }
+.agent-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--dark); }
+.agent-card .role { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+.agent-card .stats { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.contact-agent { padding: 8px 20px; background: var(--primary); color: white; border: none; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.contact-agent:hover { background: var(--secondary); }
+
+/* CTA */
+.cta { padding: 90px 60px; background: linear-gradient(135deg, var(--primary), var(--secondary)); text-align: center; color: white; }
+.cta h2 { font-size: 48px; font-weight: 900; letter-spacing: -2px; margin-bottom: 20px; }
+.cta h2 span { color: var(--accent); }
+.cta p { font-size: 18px; opacity: 0.8; margin-bottom: 35px; }
+.cta-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+.cta-form input { flex: 1; padding: 14px 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: white; font-size: 15px; outline: none; }
+.cta-form input::placeholder { color: rgba(255,255,255,0.5); }
+.cta-form button { padding: 14px 25px; background: var(--accent); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+.cta-form button:hover { background: #d97706; }
+
+/* FOOTER */
+footer { background: var(--dark); padding: 60px 60px 25px; color: white; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand p { font-size: 14px; color: #475569; line-height: 1.8; margin-top: 15px; }
+.footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #475569; margin-bottom: 18px; }
+.footer-col a { display: block; color: #64748b; text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid #1e293b; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 13px; color: #475569; }
+.footer-bottom span { color: var(--accent); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 40px 20px; min-height: 70vh; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 15px; }
+    .search-box { grid-template-columns: 1fr; padding: 15px; }
+    .stats { padding: 40px 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .properties { padding: 50px 20px; }
+    .section-header h2 { font-size: 28px; }
+    .filter-bar { gap: 8px; }
+    .filter-btn { padding: 7px 14px; font-size: 13px; }
+    .property-grid { grid-template-columns: 1fr; }
+    .agents { padding: 50px 20px; }
+    .agents-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta { padding: 60px 20px; }
+    .cta h2 { font-size: 30px; }
+    .cta-form { flex-direction: column; }
+    .footer-top { grid-template-columns: 1fr; gap: 25px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">🏠 SaifHomes</div>
+    <div class="nav-links">
+        <a href="#properties">Properties</a>
+        <a href="#agents">Agents</a>
+        <a href="#cta">Contact</a>
+    </div>
+    <div class="nav-btns">
+        <button class="btn-outline" onclick="alert('Login!')">Log In</button>
+        <button class="btn-primary" onclick="alert('List Property!')">List Property</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🏆 #1 Real Estate Platform in Saudi Arabia</div>
+        <h1>Find Your <span>Dream Home</span><br>in Saudi Arabia</h1>
+        <p>Discover thousands of properties for sale and rent across Saudi Arabia. Your perfect home is just a search away.</p>
+        <div class="search-box">
+            <div class="search-field">
+                <label>Location</label>
+                <input type="text" id="locationSearch" placeholder="Riyadh, Jeddah..." oninput="filterProperties()">
+            </div>
+            <div class="search-field">
+                <label>Property Type</label>
+                <select id="typeFilter" onchange="filterProperties()">
+                    <option value="all">All Types</option>
+                    <option value="villa">Villa</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="office">Office</option>
+                    <option value="land">Land</option>
+                </select>
+            </div>
+            <div class="search-field">
+                <label>Status</label>
+                <select id="statusFilter" onchange="filterProperties()">
+                    <option value="all">Sale & Rent</option>
+                    <option value="sale">For Sale</option>
+                    <option value="rent">For Rent</option>
+                </select>
+            </div>
+            <div class="search-field">
+                <label>Max Price</label>
+                <select id="priceFilter" onchange="filterProperties()">
+                    <option value="all">Any Price</option>
+                    <option value="500000">Under 500K SAR</option>
+                    <option value="1000000">Under 1M SAR</option>
+                    <option value="2000000">Under 2M SAR</option>
+                    <option value="5000000">Under 5M SAR</option>
+                </select>
+            </div>
+            <button class="search-btn" onclick="filterProperties()">Search 🔍</button>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat-item"><h3>15K+</h3><p>Properties Listed</p></div>
+        <div class="stat-item"><h3>8K+</h3><p>Happy Clients</p></div>
+        <div class="stat-item"><h3>200+</h3><p>Expert Agents</p></div>
+        <div class="stat-item"><h3>12+</h3><p>Years Experience</p></div>
+    </div>
+</div>
+
+<!-- PROPERTIES -->
+<section class="properties" id="properties">
+    <div class="section-header">
+        <h2>Featured <span>Properties</span></h2>
+        <p>Hand-picked properties for you</p>
+    </div>
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('villa', this)">🏡 Villas</button>
+        <button class="filter-btn" onclick="setFilter('apartment', this)">🏢 Apartments</button>
+        <button class="filter-btn" onclick="setFilter('office', this)">💼 Offices</button>
+        <button class="filter-btn" onclick="setFilter('land', this)">🌍 Land</button>
+        <button class="filter-btn" onclick="setFilter('sale', this)">For Sale</button>
+        <button class="filter-btn" onclick="setFilter('rent', this)">For Rent</button>
+    </div>
+    <div class="list-header">
+        <p id="resultCount">Showing all properties</p>
+        <select class="sort-select" onchange="sortProperties(this.value)">
+            <option value="default">Sort by: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+        </select>
+    </div>
+    <div class="property-grid" id="propertyGrid"></div>
+</section>
+
+<!-- AGENTS -->
+<section class="agents" id="agents">
+    <div class="section-header">
+        <h2>Our Top <span>Agents</span></h2>
+        <p>Expert agents ready to help you find your dream home</p>
+    </div>
+    <div class="agents-grid">
+        <div class="agent-card">
+            <div class="agent-avatar">👨‍💼</div>
+            <h3>Ahmed Al-Rashid</h3>
+            <p class="role">Senior Agent</p>
+            <p class="stats">⭐ 4.9 • 120 sales • 8 years</p>
+            <button class="contact-agent" onclick="alert('Contacting Ahmed!')">Contact</button>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar">👩‍💼</div>
+            <h3>Sara Hassan</h3>
+            <p class="role">Property Expert</p>
+            <p class="stats">⭐ 4.8 • 95 sales • 6 years</p>
+            <button class="contact-agent" onclick="alert('Contacting Sara!')">Contact</button>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar">👨‍💼</div>
+            <h3>Omar Khan</h3>
+            <p class="role">Luxury Specialist</p>
+            <p class="stats">⭐ 4.9 • 150 sales • 10 years</p>
+            <button class="contact-agent" onclick="alert('Contacting Omar!')">Contact</button>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar">👩‍💼</div>
+            <h3>Nora Ahmed</h3>
+            <p class="role">Commercial Agent</p>
+            <p class="stats">⭐ 4.7 • 80 sales • 5 years</p>
+            <button class="contact-agent" onclick="alert('Contacting Nora!')">Contact</button>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+    <h2>Find Your <span>Dream Home</span> Today</h2>
+    <p>Get personalized property recommendations from our experts</p>
+    <div class="cta-form">
+        <input type="email" placeholder="Enter your email">
+        <button onclick="alert('Thank you! Our agent will contact you soon!')">Get Started →</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">🏠 SaifHomes</div>
+            <p>Saudi Arabia's most trusted real estate platform. Find your perfect home today.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Properties</h4>
+            <a href="#">Villas</a>
+            <a href="#">Apartments</a>
+            <a href="#">Offices</a>
+            <a href="#">Land</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Our Agents</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="#">📍 Riyadh, Saudi Arabia</a>
+            <a href="#">📞 +966 000 000 000</a>
+            <a href="#">📧 info@saifhomes.com</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 <span>SaifHomes</span>. All Rights Reserved.</p>
+        <p>Built by <span>Saif Islam</span></p>
+    </div>
+</footer>
+
+<script>
+const properties = [
+    { id: 1, title: 'Luxury Villa in Al Nakheel', type: 'villa', status: 'sale', price: 2500000, location: 'Riyadh', beds: 5, baths: 4, area: 450, emoji: '🏡', badge: 'sale', featured: true },
+    { id: 2, title: 'Modern Apartment in Al Olaya', type: 'apartment', status: 'rent', price: 8500, location: 'Riyadh', beds: 3, baths: 2, area: 180, emoji: '🏢', badge: 'rent', featured: false },
+    { id: 3, title: 'Premium Villa in Al Hamra', type: 'villa', status: 'sale', price: 4200000, location: 'Jeddah', beds: 6, baths: 5, area: 600, emoji: '🏰', badge: 'featured', featured: true },
+    { id: 4, title: 'Office Space in King Fahd Road', type: 'office', status: 'rent', price: 15000, location: 'Riyadh', beds: 0, baths: 2, area: 250, emoji: '💼', badge: 'rent', featured: false },
+    { id: 5, title: 'Cozy Apartment in Al Rawdah', type: 'apartment', status: 'sale', price: 650000, location: 'Riyadh', beds: 2, baths: 2, area: 120, emoji: '🏠', badge: 'sale', featured: false },
+    { id: 6, title: 'Commercial Land in Dammam', type: 'land', status: 'sale', price: 1800000, location: 'Dammam', beds: 0, baths: 0, area: 1000, emoji: '🌍', badge: 'sale', featured: false },
+    { id: 7, title: 'Sea View Villa in Corniche', type: 'villa', status: 'rent', price: 25000, location: 'Jeddah', beds: 4, baths: 3, area: 380, emoji: '🌊', badge: 'featured', featured: true },
+    { id: 8, title: 'Studio Apartment in Al Sulimaniyah', type: 'apartment', status: 'rent', price: 4500, location: 'Riyadh', beds: 1, baths: 1, area: 75, emoji: '🏘️', badge: 'rent', featured: false },
+    { id: 9, title: 'Luxury Penthouse in Al Tahlia', type: 'apartment', status: 'sale', price: 3500000, location: 'Riyadh', beds: 4, baths: 3, area: 320, emoji: '🌆', badge: 'featured', featured: true },
+];
+
+let filtered = [...properties];
+let activeFilter = 'all';
+
+const colors = ['linear-gradient(135deg,#dbeafe,#bfdbfe)', 'linear-gradient(135deg,#d1fae5,#a7f3d0)', 'linear-gradient(135deg,#fef3c7,#fde68a)', 'linear-gradient(135deg,#fce7f3,#fbcfe8)', 'linear-gradient(135deg,#ede9fe,#ddd6fe)', 'linear-gradient(135deg,#fee2e2,#fecaca)'];
+
+function formatPrice(p, status) {
+    if (status === 'rent') return `${p.toLocaleString()} SAR/mo`;
+    if (p >= 1000000) return `${(p/1000000).toFixed(1)}M SAR`;
+    return `${(p/1000).toFixed(0)}K SAR`;
+}
+
+function renderProperties(list) {
+    const grid = document.getElementById('propertyGrid');
+    document.getElementById('resultCount').textContent = `Showing ${list.length} properties`;
+    if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--muted)"><div style="font-size:50px; margin-bottom:15px">🔍</div><h3>No properties found</h3><p>Try different filters</p></div>';
+        return;
+    }
+    grid.innerHTML = list.map((p, i) => `
+        <div class="property-card">
+            <div class="property-img">
+                <div class="property-img-bg" style="background:${colors[i % colors.length]}">${p.emoji}</div>
+                <div class="property-badge ${p.badge}">${p.badge === 'sale' ? 'For Sale' : p.badge === 'rent' ? 'For Rent' : '⭐ Featured'}</div>
+                <div class="property-actions">
+                    <button class="action-btn" onclick="toggleSave(this)" title="Save">🤍</button>
+                    <button class="action-btn" onclick="alert('Sharing...')" title="Share">📤</button>
+                </div>
+            </div>
+            <div class="property-info">
+                <div class="property-type">${p.type} • ${p.location}</div>
+                <h3>${p.title}</h3>
+                <div class="property-location">📍 ${p.location}, Saudi Arabia</div>
+                <div class="property-features">
+                    ${p.beds > 0 ? `<div class="feature">🛏️ ${p.beds} Beds</div>` : ''}
+                    ${p.baths > 0 ? `<div class="feature">🚿 ${p.baths} Baths</div>` : ''}
+                    <div class="feature">📐 ${p.area} m²</div>
+                </div>
+                <div class="property-footer">
+                    <div class="property-price">${formatPrice(p.price, p.status)}</div>
+                    <button class="view-btn" onclick="alert('Viewing ${p.title}!')">View Details</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function setFilter(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = filter;
+    applyFilters();
+}
+
+function applyFilters() {
+    filtered = properties.filter(p => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'sale' || activeFilter === 'rent') return p.status === activeFilter;
+        return p.type === activeFilter;
+    });
+    renderProperties(filtered);
+}
+
+function filterProperties() {
+    const loc = document.getElementById('locationSearch').value.toLowerCase();
+    const type = document.getElementById('typeFilter').value;
+    const status = document.getElementById('statusFilter').value;
+    const maxPrice = document.getElementById('priceFilter').value;
+    filtered = properties.filter(p => {
+        const matchLoc = !loc || p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc);
+        const matchType = type === 'all' || p.type === type;
+        const matchStatus = status === 'all' || p.status === status;
+        const matchPrice = maxPrice === 'all' || p.price <= parseInt(maxPrice);
+        return matchLoc && matchType && matchStatus && matchPrice;
+    });
+    renderProperties(filtered);
+}
+
+function sortProperties(val) {
+    let sorted = [...filtered];
+    if (val === 'price-low') sorted.sort((a, b) => a.price - b.price);
+    else if (val === 'price-high') sorted.sort((a, b) => b.price - a.price);
+    else if (val === 'newest') sorted.reverse();
+    renderProperties(sorted);
+}
+
+function toggleSave(btn) {
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+}
+
+renderProperties(properties);
+</script>
+</body>
+</html>
